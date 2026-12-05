@@ -8,6 +8,9 @@ plugins {
     java
 }
 
+// Keep Spring Boot’s managed Testcontainers modules on the Docker-compatible patch.
+extra["testcontainers.version"] = "1.21.4"
+
 val flywayVersion = "10.22.0"
 val awsSdkVersion = "2.25.49"
 
@@ -43,7 +46,6 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation(platform("org.testcontainers:testcontainers-bom:1.20.2"))
     testImplementation("org.testcontainers:junit-jupiter")
     testImplementation("org.testcontainers:postgresql")
     testCompileOnly("org.projectlombok:lombok")
