@@ -1,0 +1,55 @@
+{
+  "provenance": "synthetic offline exercise; no ECR lookup",
+  "originalImageDetail": {
+    "ImageURI": "registry.example.invalid/aws-java:b2d72ff"
+  },
+  "candidate": {
+    "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+    "repository": "registry.example.invalid/aws-java",
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "checks": {
+    "good": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "required": "Build and Test (Gradle)",
+      "result": "success"
+    },
+    "moved-tag": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "required": "Build and Test (Gradle)",
+      "result": "success"
+    },
+    "stale-run": {
+      "source": "0000000000000000000000000000000000000000",
+      "required": "Build and Test (Gradle)",
+      "result": "success"
+    },
+    "missing-test": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "required": "Compile",
+      "result": "success"
+    }
+  },
+  "resolution": {
+    "good": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "repository": "registry.example.invalid/aws-java",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "moved-tag": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "repository": "registry.example.invalid/aws-java",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "stale-run": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "repository": "registry.example.invalid/aws-java",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "missing-test": {
+      "source": "b2d72ff92b1f3591734441bfc98e83085890bd98",
+      "repository": "registry.example.invalid/aws-java",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}
