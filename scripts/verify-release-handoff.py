@@ -7,9 +7,25 @@ import re
 
 
 def verify(packet, case):
+    try:
+        return check_handoff(packet, case)
+    except (KeyError, TypeError, AttributeError):
+        return "HOLD: incomplete release evidence"
+
+
+def check_handoff(packet, case):
     candidate = packet["candidate"]
     job = packet["checks"][case]
     resolved = packet["resolution"][case]
+    # CodeBuild tags this image with the first seven characters of the revision.
+    # Check the incoming handoff too, even if the registry answer looks right.
+    if not re.fullmatch(r"[0-9a-f]{40}", candidate["source"]):
+        return "HOLD: expected a full source revision"
+    if not re.fullmatch(r"[a-z0-9.-]+/[a-z0-9._/-]+", candidate["repository"]):
+        return "HOLD: expected an image repository without a tag"
+    expected = candidate["repository"] + ":" + candidate["source"][:7]
+    if packet["originalImageDetail"]["ImageURI"] != expected:
+        return "HOLD: CodeBuild image tag differs from the candidate"
     if not re.fullmatch(r"sha256:[a-f0-9]{64}", candidate["digest"]):
         return "HOLD: candidate must specify an image digest"
     if job["source"] != candidate["source"] or job["required"] != "Build and Test (Gradle)" or job["result"] != "success":
